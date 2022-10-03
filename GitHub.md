@@ -7,6 +7,11 @@
   * [Edit README](#edit-readme)
   * [Commit changes](#commit-changes)
   * [Git push](#git-push)
+- [Advanced](#advanced)
+  * [Branch](#branch)
+  * [Pull request](#pull-request)
+  * [Fork](#fork)
+  * [Issues](#issues)
 - [References](#references)
 
 ---
@@ -196,6 +201,122 @@ Git pull is pretty much like "download". Notice that we do not have to `git clon
 
 </details>
 
+
+<details open><summary>
+
+# Advanced
+
+</summary>
+
+<details open><summary>
+
+## Branch
+
+</summary>
+
+Branches come in handy when collaborating with multiple developers. Below is a schematic drawing of what branches are for:
+
+[![image](https://user-images.githubusercontent.com/21100851/193498954-e65e6d99-0b41-4b74-99a3-96d4dc33d400.png)](https://betterprogramming.pub/git-branching-strategy-for-better-team-collaboration-aacb5f235d05)
+
+When a repo is first created, there is only one branch called the `main` branch (used to be called the `master` branch). Things will turn messy real quick if everyone starts making their own changes and commits directly to this one branch. To solve this issue, Git allows the creation of branches, where each branch have ideally one person working on it for one single feature. A `develop` branch is also very common if the project has deployment step (e.g. publishing an app). In that case, feature branches will only be merged into the `develop` branch. The `main` branch only gets updated when a new version of the app is released.
+
+To create a new branch on VS Code, we click at the following icon:
+
+<img width="350" alt="image" src="https://user-images.githubusercontent.com/21100851/193499844-2c64b5b9-ce29-40be-8a06-92be9119350b.png">
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/21100851/193499905-4544f4f5-f162-4c60-8518-8deb50ca08fe.png">
+
+For now, we can just select "+ Create new branch...", but you can imagine scenarios when "+ Create new branch from..." to be useful, too. We should give the new branch a name:
+
+<img width="500" alt="image" src="https://user-images.githubusercontent.com/21100851/193500429-007f45fa-6e04-445e-a926-a4ce8934d8c1.png">
+
+Here, the new branch is named `feat/fancy-readme` to indicate we are about to add a feature (`feat`) of fancy README content. Every project has its own naming guidelines. Here is a reference: https://learn.microsoft.com/en-us/azure/devops/repos/git/git-branching-guidance?view=azure-devops#name-your-feature-branches-by-convention
+
+Once the new branch is created, you will notice a button that allows you to "Publish" your branch. This means to "push" the `feat/fancy-readme` to GitHub. Not all branches need to be pushed to GitHub. Sometimes you could be just making your own little experimentation, then it is fine to keep their branch local only. Publishing a local branch to remote is useful when you want other developers to review your work (on the branch), or you are trying to make a "pull request".
+
+<img width="500" alt="image" src="https://user-images.githubusercontent.com/21100851/193500895-05d0a49e-ee36-4474-af63-541094bace50.png">
+
+</details>
+
+
+<details open><summary>
+
+## Pull request
+
+</summary>
+
+There are many ways for branch merging to happen. Most of the time, we merge two branches by opening a pull request (PR). To see how this can be done, we first make some changes on the `README.md` and commit. Make sure you are already on the feature branch, `feat/fancy-readme`.
+
+<img width="919" alt="image" src="https://user-images.githubusercontent.com/21100851/193501598-8cfadbb8-70f7-4f79-ad34-79e50d4ec946.png">
+
+Now we would like have this fancies README content to be merged back into the `main` branch. Since the `main` branch is public and crucial, it is better to have the merging happens on GitHub remotely, rather than just locally. This way, all developers can be aware of the merging immediately.
+
+Click the "publish branch" icon <img width="16" alt="image" src="https://user-images.githubusercontent.com/21100851/193502106-4bf0d5e0-2a1e-49d5-8cb0-b4ee3f4110f1.png">. Now open your browser and go to the GitHub repo, you should see a notice like below:
+
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/21100851/193502170-e909430a-e67e-4973-84f9-600bc3a6e8f3.png">
+
+Click "Compare & pull request", and that should bring you to a page that opens a PR:
+
+<img width="571" alt="image" src="https://user-images.githubusercontent.com/21100851/193502396-bcc4900c-e9b7-410f-b948-dc0a27062abe.png">
+
+Fill in the PR form accordingly. The title for this PR is the same as our commit message because there was only one commit. If there have been more than one commits, please use give a title that can summarize the feature you are implementing.
+
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/21100851/193502508-a88a914f-99ff-41f4-87b8-d2aff6cfaa5e.png">
+
+Once a pull request has been created, GitHub will tell you know merging is possible. There are many scenarios that could happen from this point onward, we will mention one scenario, which is the case where you are not the owner, and merging is blocked until your PR has been reviewed.
+
+<img width="700" alt="image" src="https://user-images.githubusercontent.com/21100851/193502994-d975a56e-70fe-418c-bf13-8e03911a38ff.png">
+
+In this example, there is a checkbox saying "_Merge without waiting for requirements to be met (bypass branch protections)_". This is because the author of this PR (me, the writer) is the owner of the repo. You may or may not see this option available to you. Either way, a good practice is to always wait for reviews even if you have direct access, unless you are the only one working on that repo.
+
+If your contribution is good, your PR will be approved and merged. You can then choose to delete the branch or keep it. Usually it is good to keep the branch for some time in case you still somehow need it in the future.
+
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/21100851/193503501-61bc1162-abe1-4824-adce-72391ec70ee8.png">
+
+If we now go back to the GitHub repo's page, we will notice that our fancy "to-learn" list has been updated to the `main` branch!
+
+<img width="500" alt="image" src="https://user-images.githubusercontent.com/21100851/193503682-dd1dd0da-723d-462b-9a16-37a3c9ee19b1.png">
+
+</details>
+
+<details open><summary>
+
+## Fork
+
+</summary>
+
+Actually a more common scenario when participating in an open-source project where you don't even have the privilege to create a branch is "forking". To fork a repository, simply click on the icon <img width="90" alt="image" src="https://user-images.githubusercontent.com/21100851/193504161-e98789f0-0aa9-4ec7-b659-de9f80f63283.png"> located at the top-right corner:
+
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/21100851/193504151-70f60d2b-c873-4550-8784-03393eb68704.png">
+
+What fork does is to create a new repository under your name (instead of MSU AI Club) with identical content to the original repo. By default, only the `main` branch is being forked (copied).
+
+Now, you can now edit the same code but on your own forked version of the repo. Follow the good practice of making a branch for every feature or hotfix, and make a pull request back to the original repo when you are done.
+
+</details>
+
+<details open><summary>
+
+## Issues
+
+</summary>
+
+"Issues" is a place for users or developers to report bugs, request issues, or even ask questions (if the repo does not offer a "Discussions" section).
+
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/21100851/193504986-b5f77d35-861b-420f-a45d-fb9749fa93af.png">
+
+It is very straightforward to open an issue. Some projects might have their own template and guidelines for creating an issue. Please try your best to follow their conventions.
+
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/21100851/193505248-a0adaf8f-0f45-4680-a1c9-42474bf8df62.png">
+
+As a developer, one nice thing about GitHub issue is that you can easily [link a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue), making it easy to track things down (see https://github.com/features/issues).
+
+[<img width="900" alt="image" src="https://user-images.githubusercontent.com/21100851/193505997-3fe43834-74f5-4ef3-9a99-e9df257abf20.png">](https://github.com/features/issues)
+
+In fact, some developers even adhere to some principle called [issue-driven development](https://gist.github.com/simaki/8411a09e6aec61176acb7a319bb2932f).
+
+</details>
+
+</details>
 
 
 
