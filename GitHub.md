@@ -1,3 +1,16 @@
+- [Git and GitHub](#git-and-github)
+- [Basics](#basics)
+  * [Create your first GitHub repository](#create-your-first-github-repository)
+  * [Installing git locally](#installing-git-locally)
+  * [Downloading GitHub repo (git clone)](#downloading-github-repo--git-clone-)
+  * [Open the local clone with VS Code](#open-the-local-clone-with-vs-code)
+  * [Edit README](#edit-readme)
+  * [Commit changes](#commit-changes)
+  * [Git push](#git-push)
+- [References](#references)
+
+---
+
 Have you ever found yourself naming files into something like `homework1.txt`, `homework1-final.txt`, `homework1-final2.txt`, etc.? To make things worse, can you imagine collaborating with multiple developers with all these mess? You should try version control with GitHub!
 
 ---
