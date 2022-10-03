@@ -286,6 +286,8 @@ Here are some pros and cons for using conda.
 
 If you still prefer conda, use [Miniconda](https://docs.conda.io/en/latest/miniconda.html) instead of Anaconda. A Miniconda is just like Anaconda but without all those optional packages that come pre-installed.
 
+To learn how to manage an environment with conda, visit https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html.
+
 
 ---
 
