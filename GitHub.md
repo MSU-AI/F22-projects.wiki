@@ -38,11 +38,14 @@ Once you have a GitHub account, click the "plus" icon at the top-right corner an
 - `.gitignore`: This is the file where you specify files or folders that do not want to be tracked by git. If you do not understand what it does, simply select a template according to the primary language of your project.
 - License: Always select a license for your repo, even if you don't care about people "stealing" your ideas. If you truly do not care, just go with "MIT License". Nonetheless, it is important to realize that everything put on GitHub is considered open-source, regardless of the license you choose. The license will not stop anyone from using your code (legally). It's just there to specify how you allow your code to be used, e.g. "GNU General Public License" (GPL) requires people who use your code to use the same license and make their code open-source too. Here is a nice GitHub Gist explaining all the licenses in simple English: https://gist.github.com/nicolasdao/a7adda51f2f185e8d2700e1573d8a633
 
-</details>
-
-Once you have created the repo, go to your profile and select the "Repositories" tab (something like https://github.com/<YOURNAME>?tab=repositories). You should now see the new repo there.
+Once you have created the repo, go to your profile and select the "Repositories" tab (something like https://github.com/YOURNAME?tab=repositories). You should now see the new repo there.
 
 <img width="400" alt="image" src="https://user-images.githubusercontent.com/21100851/193486263-a871a9f8-9513-401e-a506-0b03039740c8.png">
+
+</details>
+
+
+
 
 <details open><summary>
 
